@@ -1,0 +1,197 @@
+/* Color Scheme */
+:root {
+    --income-color: #28a745;
+    --expense-color: #dc3545;
+    --primary-bg: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+/* Global Styles */
+body {
+    background-color: var(--primary-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    color: #2c3e50;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Color Classes */
+.income-color {
+    color: var(--income-color);
+}
+
+.expense-color {
+    color: var(--expense-color);
+}
+
+/* Card Styling */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Tab Styling */
+.nav-tabs {
+    border-bottom: 2px solid var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: #6c757d;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #495057;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--income-color);
+    border-bottom-color: var(--income-color);
+    background-color: transparent;
+}
+
+/* Form Styling */
+.month-row {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.month-row:last-child {
+    border-bottom: none;
+}
+
+.month-row:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.month-label {
+    font-weight: 600;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--income-color);
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.15);
+}
+
+.currency-prefix {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.input-group-income .currency-prefix {
+    color: var(--income-color);
+}
+
+.input-group-expense .currency-prefix {
+    color: var(--expense-color);
+}
+
+.input-with-currency {
+    padding-left: 32px;
+}
+
+/* Button Styling */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.btn-success {
+    background-color: var(--income-color);
+    border-color: var(--income-color);
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .month-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .month-label {
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Chart Styling */
+#incomeExpenseChart {
+    max-height: 400px;
+}
+
+/* Loading State */
+.chart-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    color: #6c757d;
+}
